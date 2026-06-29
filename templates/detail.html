@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Post Detail{% endblock %}
+
+{% block content %}
+    <a href="{% url 'feed:index' %}" class = "btn btn-success">Back to Home</a>
+    <hr>
+    <h1>{{ object.title }}</h1>
+    <p>{{ object.content }}</p>
+    <img src="{{ object.image.url }}" alt="Post Image" height="100%" width="100%">
+{% endblock %}

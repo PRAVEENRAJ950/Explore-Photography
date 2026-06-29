@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+<h1>Welcome to News Stealer</h1>
+<p>Stay updated with the latest news!</p>
+
+<div class="row">
+    {% for post in post %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <img src="{{ post.image.url }}"
+                 class="card-img-top"
+                 alt="Post Image"
+                 style="height: 200px; object-fit: cover;">
+
+            <div class="card-body">
+                <a href="{% url 'feed:detail' post.pk %}" class="btn btn-success">
+                    {{ post.title }}
+                </a>
+                <p>Hello, {{ name }}! You have a new post: {{ post }} at {{ post.created_at }}</p>
+                
+            </div>
+        </div>
+    </div>
+
+    {% empty %}
+    <div class="col-sm-6 offset-3 text-center py-5 my-5">
+        <h3>Welcome!</h3>
+        <p>Add your first image?</p>
+        <a href="{% url 'feed:add' %}" class="btn btn-lg btn-success">
+            Upload Image
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
